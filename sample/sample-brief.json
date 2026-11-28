@@ -1,0 +1,8 @@
+{
+  "year": 2026,
+  "month": 12,
+  "niche": "food",
+  "product": "مطعم تجريبي",
+  "platforms": ["instagram", "tiktok", "facebook"],
+  "postsPerWeek": 4
+}

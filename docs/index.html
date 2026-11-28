@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مولّد تقويم المحتوى — Content Calendar Generator</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f5f7;color:#1c2333;line-height:1.7}
+.page{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
+.topbar{background:linear-gradient(135deg,#14532d,#16a34a);color:#fff;border-radius:18px;padding:26px 30px;margin-bottom:22px}
+.topbar h1{font-size:24px}
+.topbar p{opacity:.85;font-size:14px;margin-top:4px}
+.card{background:#fff;border:1px solid #e3e6ee;border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.card h2{font-size:17px;color:#14532d;margin-bottom:14px;border-right:4px solid #4ade80;padding-right:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+label{font-size:13px;font-weight:600;color:#444d66;display:block;margin-bottom:4px}
+input,select{width:100%;padding:9px 12px;border:1px solid #d5d9e4;border-radius:9px;font-size:14px;font-family:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid #4ade80;border-color:#4ade80}
+.plats{display:flex;gap:10px;flex-wrap:wrap}
+.plats label{background:#f4f5f7;border-radius:8px;padding:6px 12px;font-weight:400;cursor:pointer;display:flex;gap:6px;align-items:center}
+.plats input{width:auto}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+button{cursor:pointer;border:none;border-radius:10px;padding:12px 26px;font-size:15px;font-weight:700;font-family:inherit}
+.primary{background:#4ade80;color:#14532d}
+.primary:hover{background:#22c55e;color:#fff}
+.ghost{background:#eef0f5;color:#14532d}
+.ghost:hover{background:#e0e3ec}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th{background:#14532d;color:#fff;padding:9px 10px;text-align:right;font-size:13px}
+td{padding:9px 10px;border-bottom:1px solid #eef0f5;vertical-align:top}
+tr:nth-child(even){background:#f8f9fc}
+.pill{display:inline-block;border-radius:6px;padding:1px 8px;font-size:11px;font-weight:700}
+.p-educational{background:#dbeafe;color:#1e40af}.p-sales{background:#fee2e2;color:#b91c1c}.p-engagement{background:#fef9c3;color:#a16207}
+.p-proof{background:#dcfce7;color:#166534}.p-behind{background:#f3e8ff;color:#6d28a8}.p-trend{background:#ffedd5;color:#c2410c}
+#result{display:none}
+footer{font-size:12px;color:#7a8199;text-align:center;margin-top:26px;line-height:2}
+.err{color:#b3261e;font-size:13px;margin-top:8px;display:none}
+@media print{.topbar,.card,#dlBar,footer{display:none!important} #result{display:block!important} table{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <h1>مولّد تقويم المحتوى</h1>
+    <p>خطة بوستات شهر كامل بالتواريخ: كل بوست له منصة وفورمات وعمود محتوى (تعليمي/بيع/تفاعل/إثبات/كواليس/ترند) وفكرة جاهزة. تصدير CSV لـ Excel أو Google Sheets. أوفلاين 100%.</p>
+  </div>
+
+  <div class="card">
+    <h2>١ · الشهر والنيتش</h2>
+    <div class="grid">
+      <div><label>الشهر</label><input id="month" type="month"></div>
+      <div><label>النيتش</label><select id="niche">
+        <option value="food" selected>أكل ووصفات</option><option value="travel">سفر ورحلات</option><option value="tech">تكنولوجيا</option>
+        <option value="beauty">جمال وعناية</option><option value="education">تعليم</option><option value="finance">فلوس وبيزنس</option>
+        <option value="fitness">فتنس وصحة</option><option value="comedy">كوميديا</option><option value="lifestyle">لايف ستايل</option><option value="gaming">جيمينج</option></select></div>
+      <div><label>المنتج / الخدمة (للبوستات البيعية)</label><input id="product" placeholder="مثال: مطعم تجريبي"></div>
+      <div><label>بوستات في الأسبوع</label><select id="ppw"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option></select></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>٢ · المنصات</h2>
+    <div class="plats">
+      <label><input type="checkbox" id="pl_instagram" checked> انستجرام</label>
+      <label><input type="checkbox" id="pl_tiktok" checked> تيك توك</label>
+      <label><input type="checkbox" id="pl_facebook" checked> فيسبوك</label>
+      <label><input type="checkbox" id="pl_x"> إكس</label>
+      <label><input type="checkbox" id="pl_linkedin"> لينكدإن</label>
+      <label><input type="checkbox" id="pl_youtube"> يوتيوب</label>
+    </div>
+    <div class="actions">
+      <button class="primary" id="go">ولّد التقويم</button>
+      <button class="ghost" id="sample">جرّب مثال جاهز</button>
+    </div>
+    <p class="err" id="err"></p>
+  </div>
+
+  <div id="result">
+    <div class="card">
+      <h2 id="calTitle">التقويم</h2>
+      <div class="actions" id="dlBar" style="margin-bottom:14px">
+        <button class="primary" id="dlCsv">نزّل CSV</button>
+        <button class="ghost" id="regen">ترتيب تاني</button>
+        <button class="ghost" onclick="window.print()">اطبع / PDF</button>
+      </div>
+      <div style="overflow-x:auto"><table id="calTable"></table></div>
+    </div>
+  </div>
+
+  <footer>
+    توزيع الأعمدة بيمنع بوستين بيع ورا بعض وبيوازن الأنواع · بذور الأفكار في cal-data.js قابلة للتعديل والزيادة<br>
+    <span style="direction:ltr;display:inline-block">Content Calendar Generator · MIT License</span>
+  </footer>
+</div>
+<script src="cal-data.js"></script>
+<script src="cal-engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
